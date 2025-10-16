@@ -1,0 +1,14 @@
+[project]
+name = "glm-check"
+version = "0.1.0"
+description = "智谱API余额查询工具"
+authors = [
+    {name = "User", email = "user@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "flask==3.0.0",
+    "flask-cors==4.0.0",
+    "requests==2.31.0",
+]

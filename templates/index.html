@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智谱 API 余额查询</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 智谱 API 余额查询</h1>
+            <div class="subtitle">批量查询智谱API KEY余额，支持分页显示</div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-header">
+                <h3>📝 输入API KEY</h3>
+                <div class="input-tips">每行输入一个API KEY，系统将自动检测重复和格式</div>
+            </div>
+            
+            <div class="textarea-container">
+                <textarea 
+                    id="apiKeysInput" 
+                    placeholder="请输入智谱API KEY，每行一个...&#10;例如：&#10;ccxxxxxxx.XQxxxxxx&#10;4a3xxxxxx.Ubxxxxxx"
+                    rows="8"
+                ></textarea>
+                <div class="validation-results" id="validationResults" style="display: none;">
+                    <div class="validation-item valid" id="validCount">
+                        ✅ 有效KEY: <span>0</span>
+                    </div>
+                    <div class="validation-item duplicate" id="duplicateCount">
+                        ⚠️ 重复KEY: <span>0</span>
+                    </div>
+                    <div class="validation-item invalid" id="invalidCount">
+                        ❌ 无效KEY: <span>0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="validate-btn" onclick="validateKeys()">
+                    🔍 验证KEY
+                </button>
+                <button class="query-btn" onclick="startQuery()" id="queryBtn" disabled>
+                    🚀 开始查询
+                </button>
+                <button class="clear-btn" onclick="clearAll()">
+                    🗑️ 清空
+                </button>
+            </div>
+        </div>
+
+        <div class="pagination-section" id="paginationSection" style="display: none;">
+            <div class="pagination-info">
+                <span id="paginationInfo">第 1 页，共 1 页</span>
+                <div class="pagination-controls">
+                    <button class="page-btn" onclick="previousPage()" id="prevBtn" disabled>⬅️ 上一页</button>
+                    <select id="pageSelect" onchange="goToPage()"></select>
+                    <button class="page-btn" onclick="nextPage()" id="nextBtn" disabled>下一页 ➡️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h3>📊 查询结果</h3>
+                <div class="update-time" id="updateTime">正在加载...</div>
+            </div>
+
+            <div class="stats-cards" id="statsCards">
+                <!-- 统计卡片将在这里动态生成 -->
+            </div>
+
+            <div class="table-container">
+                <div id="tableContent">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>API Key</th>
+                                <th class="number">通用</th>
+                                <th class="number">GLM-4.6</th>
+                                <th class="number">GLM-4.5</th>
+                                <th class="number">GLM-4.5V</th>
+                                <th class="number">GLM-4.5Air</th>
+                                <th class="number">Search</th>
+                                <th class="number">CogV</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 数据行将在这里动态生成 -->
+                        </tbody>
+                        <tfoot>
+                            <!-- 汇总行将在这里动态生成 -->
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <div class="loading-text" id="loadingText">正在查询余额...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
